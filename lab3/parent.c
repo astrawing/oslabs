@@ -65,7 +65,7 @@ static char *map_shm(int fd)
 
 static sem_t *create_sem(const char *name)
 {
-	sem_t *s = sem_open(name, O_RDWR | O_CREAT | O_TRUNC, 0600, 0);
+	sem_t *s = sem_open(name, O_CREAT, 0600, 0);
 	if (s == SEM_FAILED) {
 		const char msg[] = "error: failed to create semaphore\n";
 		write(STDERR_FILENO, msg, sizeof(msg) - 1);
